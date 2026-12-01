@@ -1,16 +1,28 @@
 <?php
 
-use App\Http\Middleware\PendingAuthentication;
+use App\Http\Controllers\Api\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/status', function () {
     return response()->json([
-        'message' => 'API Academica funcionando correctamente',
+        'message' => 'API Academica Sanctum funcionando',
         'status' => 'ok',
     ]);
 });
 
-Route::middleware(PendingAuthentication::class)
-    ->group(function () {
-        require __DIR__.'/academicas.php';
-    });
+Route::post('/login', [
+    AuthController::class, 'login',
+])->middleware('throttle:5,1');
+
+Route::middleware('auth:sanctum')->group(function () {
+
+    Route::get('/me', [
+        AuthController::class, 'me',
+    ]);
+
+    Route::post('/logout', [
+        AuthController::class, 'logout',
+    ]);
+
+    require __DIR__.'/academicas.php';
+});

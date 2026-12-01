@@ -1,0 +1,23 @@
+name: Local
+variables:
+  - name: baseUrl
+    value: https://localhost:8443/api
+    description: ""
+  - name: email
+    value: admin@example.test
+    description: ""
+  - name: password
+    value: Taller2026Demo!
+    description: ""
+  - name: token
+    value: 2|JjhRrnL3Sq6fHnLgR49HxYhGbO0lV7p7eqMBGWfn07be7b9a
+    description: ""
+  - name: tokenA
+    value: 5|ibkoXfYKcG4h71F1HvEDgTMe6qtwy8OdjNC0xqc1acc7eed4
+    description: ""
+  - name: tokenB
+    value: 6|35VcZ3eOJSX4jv3TecJCutPMmjn4MCQUcXSycI1Kf3409b1c
+    description: ""
+  - name: tokenExpirado
+    value: 3|Qw14MgDrqaaoiP9PG7avHrMyyQKi0wnkJe4rFwMRd0150ba5
+    description: ""
