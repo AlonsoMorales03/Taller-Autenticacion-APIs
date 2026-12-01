@@ -1,0 +1,23 @@
+meta {
+  name: 01 Listar
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/matriculas
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 04 Firma invalida
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/estudiantes
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{tokenFirmaInvalida}}
+}
+
+assert {
+  res.status: eq 401
+}

@@ -1,0 +1,26 @@
+meta {
+  name: 03 Login incorrecto
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/login
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "email": "{{email}}",
+    "password": "incorrecta-laboratorio"
+  }
+}
+
+assert {
+  res.status: eq 401
+}

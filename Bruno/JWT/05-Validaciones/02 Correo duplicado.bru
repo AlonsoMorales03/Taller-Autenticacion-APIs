@@ -1,0 +1,33 @@
+meta {
+  name: 02 Correo duplicado
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/estudiantes
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Estudiante",
+    "apellidos": "Prueba JWT",
+    "correo": "{{correoDuplicado}}",
+    "identificacion": "JWT2026002",
+    "fecha_nacimiento": "2002-04-15"
+  }
+}
+
+assert {
+  res.status: eq 422
+}

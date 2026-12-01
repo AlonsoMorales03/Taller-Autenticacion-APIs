@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "JWT - API Academica",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
