@@ -1,0 +1,16 @@
+vars {
+  baseUrl: https://localhost/api
+  oauthBaseUrl: https://localhost
+  redirectUri: https://passport.localhost/oauth/callback
+  clientId:
+  email:
+  password:
+  accessToken: {{$oauth2.passport-all-scopes.access_token}}
+  refreshToken: {{$oauth2.passport-all-scopes.refresh_token}}
+  readOnlyToken: {{$oauth2.passport-read-only.access_token}}
+  expiredToken: {{$oauth2.passport-all-scopes.access_token}}
+}
+
+vars:secret [
+  password
+]

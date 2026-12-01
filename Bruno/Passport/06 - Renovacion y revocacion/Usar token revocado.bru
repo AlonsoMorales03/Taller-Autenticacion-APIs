@@ -1,0 +1,21 @@
+meta {
+  name: Usar token revocado - 401
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{revokedToken}}
+}
+
+tests {
+  test("rechaza el token después de logout", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

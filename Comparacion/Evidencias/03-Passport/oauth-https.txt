@@ -1,0 +1,13 @@
+EVIDENCIA REAL DEL FLUJO OAUTH SOBRE HTTPS
+Fecha local: 2026-11-30
+Host: https://passport.localhost
+Validación TLS: habilitada con CURLOPT_SSL_VERIFYPEER=true,
+CURLOPT_SSL_VERIFYHOST=2 y CA local explícita.
+
+AUTORIZACION_PKCE=OK
+API_ME=OK
+REFRESH=OK
+REVOCACION=OK
+
+El verificador no imprime ni conserva access tokens, refresh tokens,
+contraseñas, cookies o claves privadas.

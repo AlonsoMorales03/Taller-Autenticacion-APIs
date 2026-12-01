@@ -1,0 +1,31 @@
+meta {
+  name: Campos obligatorios - 422
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/estudiantes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("valida los campos requeridos", function () {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getBody().errors).to.have.all.keys("nombre", "apellidos", "correo", "identificacion", "fecha_nacimiento");
+  });
+}

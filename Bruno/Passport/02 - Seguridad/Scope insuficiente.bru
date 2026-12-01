@@ -1,0 +1,21 @@
+meta {
+  name: Scope insuficiente para materias - 403
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/materias
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{readOnlyToken}}
+}
+
+tests {
+  test("un token solo con estudiantes:read no puede leer materias", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}

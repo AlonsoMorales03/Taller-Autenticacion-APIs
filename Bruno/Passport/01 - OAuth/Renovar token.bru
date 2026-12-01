@@ -1,0 +1,33 @@
+meta {
+  name: Renovar token con refresh token - 200
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{oauthBaseUrl}}/oauth/token
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  grant_type: refresh_token
+  client_id: {{clientId}}
+  refresh_token: {{refreshToken}}
+}
+
+script:post-response {
+  if (res.getStatus() === 200) {
+    const body = res.getBody();
+    bru.setVar("accessToken", body.access_token);
+    bru.setVar("refreshToken", body.refresh_token);
+  }
+}
+
+tests {
+  test("renueva el access token sin client secret", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().token_type).to.equal("Bearer");
+    expect(res.getBody().expires_in).to.equal(900);
+  });
+}

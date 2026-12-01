@@ -1,0 +1,199 @@
+{
+  "info": {
+    "_postman_id": "d86e4dcb-0439-4dc4-bc22-637ef741f9ac",
+    "name": "Passport",
+    "description": "Proyecto 03: OAuth 2.0 Authorization Code con PKCE S256 mediante Laravel Passport. Los valores sensibles permanecen vacíos y deben definirse en un ambiente local.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost/api" },
+    { "key": "oauthBaseUrl", "value": "https://localhost" },
+    { "key": "redirectUri", "value": "https://passport.localhost/oauth/callback" },
+    { "key": "clientId", "value": "" },
+    { "key": "email", "value": "" },
+    { "key": "password", "value": "" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "readOnlyToken", "value": "" },
+    { "key": "expiredToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "00 - Estado",
+      "item": [
+        {
+          "name": "Estado API - 200",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/status" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));", "pm.test('API operativa', () => pm.expect(pm.response.json().status).to.eql('ok'));" ] } }]
+        }
+      ]
+    },
+    {
+      "name": "01 - OAuth 2.0 y PKCE",
+      "item": [
+        {
+          "name": "Obtener token - Authorization Code PKCE S256",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/me",
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                { "key": "grant_type", "value": "authorization_code", "type": "string" },
+                { "key": "callback_url", "value": "{{redirectUri}}", "type": "string" },
+                { "key": "authUrl", "value": "{{oauthBaseUrl}}/oauth/authorize", "type": "string" },
+                { "key": "accessTokenUrl", "value": "{{oauthBaseUrl}}/oauth/token", "type": "string" },
+                { "key": "clientId", "value": "{{clientId}}", "type": "string" },
+                { "key": "clientSecret", "value": "", "type": "string" },
+                { "key": "scope", "value": "estudiantes:read estudiantes:write materias:read matriculas:read", "type": "string" },
+                { "key": "client_authentication", "value": "body", "type": "string" },
+                { "key": "addTokenTo", "value": "header", "type": "string" },
+                { "key": "usePKCE", "value": true, "type": "boolean" },
+                { "key": "challengeAlgorithm", "value": "S256", "type": "string" }
+              ]
+            },
+            "description": "Cliente público Sistema de Biblioteca. No utiliza client secret. Postman genera state, code_verifier y code_challenge S256."
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('token emitido permite /me', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Identidad con token vigente - 200",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "url": "{{baseUrl}}/me" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));", "pm.test('identidad sin password', () => { const b=pm.response.json().data; pm.expect(b).to.have.keys('id','name','email'); });"] } }]
+        },
+        {
+          "name": "Renovar token - 200",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+            "body": { "mode": "urlencoded", "urlencoded": [
+              { "key": "grant_type", "value": "refresh_token", "type": "text" },
+              { "key": "client_id", "value": "{{clientId}}", "type": "text" },
+              { "key": "refresh_token", "value": "{{refreshToken}}", "type": "text" }
+            ] },
+            "url": "{{oauthBaseUrl}}/oauth/token"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));", "if (pm.response.code === 200) { const b=pm.response.json(); pm.environment.set('accessToken', b.access_token); pm.environment.set('refreshToken', b.refresh_token); }"] } }]
+        }
+      ]
+    },
+    {
+      "name": "02 - Seguridad y scopes",
+      "item": [
+        {
+          "name": "Sin credenciales - 401",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "noauth" }, "url": "{{baseUrl}}/estudiantes" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"] } }]
+        },
+        {
+          "name": "Token inválido - 401",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "token-invalido-de-prueba", "type": "string" }] }, "url": "{{baseUrl}}/estudiantes" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"] } }]
+        },
+        {
+          "name": "Token expirado - 401",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{expiredToken}}", "type": "string" }] }, "url": "{{baseUrl}}/me", "description": "Use localmente un access token que haya superado sus 15 minutos de vigencia." },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"] } }]
+        },
+        {
+          "name": "Scope insuficiente - 403",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{readOnlyToken}}", "type": "string" }] }, "url": "{{baseUrl}}/materias" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 403', () => pm.response.to.have.status(403));"] } }]
+        },
+        {
+          "name": "Scope requerido estudiantes read - 200",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{readOnlyToken}}", "type": "string" }] }, "url": "{{baseUrl}}/estudiantes" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "03 - Estudiantes",
+      "item": [
+        {
+          "name": "Listar estudiantes - 200",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "url": "{{baseUrl}}/estudiantes" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Registrar estudiante - 201",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] },
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Prueba\",\n  \"apellidos\": \"Passport PKCE\",\n  \"correo\": \"{{studentEmail}}\",\n  \"identificacion\": \"{{studentIdentification}}\",\n  \"fecha_nacimiento\": \"2002-05-15\"\n}" },
+            "url": "{{baseUrl}}/estudiantes"
+          },
+          "event": [
+            { "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["const unique=Date.now().toString();", "pm.environment.set('studentEmail', `passport.${unique}@example.test`);", "pm.environment.set('studentIdentification', unique.slice(-9));"] } },
+            { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 201', () => pm.response.to.have.status(201));", "if (pm.response.code === 201) pm.environment.set('createdStudentId', pm.response.json().data.id);"] } }
+          ]
+        },
+        {
+          "name": "Consultar estudiante - 200",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "url": "{{baseUrl}}/estudiantes/{{createdStudentId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Estudiante inexistente - 404",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "url": "{{baseUrl}}/estudiantes/999999999" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 404', () => pm.response.to.have.status(404));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "04 - Materias y matrículas",
+      "item": [
+        {
+          "name": "Listar materias - 200",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "url": "{{baseUrl}}/materias" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"] } }]
+        },
+        {
+          "name": "Listar matrículas - 200",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "url": "{{baseUrl}}/matriculas" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "05 - Validaciones",
+      "item": [
+        {
+          "name": "Campos obligatorios - 422",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/estudiantes" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 422', () => pm.response.to.have.status(422));"] } }]
+        },
+        {
+          "name": "Correo duplicado - 422",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Duplicado\",\n  \"apellidos\": \"Correo\",\n  \"correo\": \"{{studentEmail}}\",\n  \"identificacion\": \"correo-{{studentIdentification}}\",\n  \"fecha_nacimiento\": \"2002-05-15\"\n}" }, "url": "{{baseUrl}}/estudiantes" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 422', () => pm.response.to.have.status(422));"] } }]
+        },
+        {
+          "name": "Identificación duplicada - 422",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Duplicado\",\n  \"apellidos\": \"Identificación\",\n  \"correo\": \"identificacion.{{studentEmail}}\",\n  \"identificacion\": \"{{studentIdentification}}\",\n  \"fecha_nacimiento\": \"2002-05-15\"\n}" }, "url": "{{baseUrl}}/estudiantes" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 422', () => pm.response.to.have.status(422));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "06 - Renovación y revocación",
+      "item": [
+        {
+          "name": "Revocar token actual - 200",
+          "request": { "method": "POST", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }] }, "url": "{{baseUrl}}/logout" },
+          "event": [
+            { "listen": "prerequest", "script": { "type": "text/javascript", "exec": ["pm.environment.set('revokedToken', pm.variables.get('accessToken'));" ] } },
+            { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200', () => pm.response.to.have.status(200));"] } }
+          ]
+        },
+        {
+          "name": "Usar token revocado - 401",
+          "request": { "method": "GET", "header": [], "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{revokedToken}}", "type": "string" }] }, "url": "{{baseUrl}}/me" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 401', () => pm.response.to.have.status(401));"] } }]
+        }
+      ]
+    }
+  ]
+}

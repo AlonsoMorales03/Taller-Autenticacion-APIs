@@ -1,0 +1,49 @@
+meta {
+  name: Registrar estudiante - 201
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/estudiantes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+script:pre-request {
+  const unique = Date.now().toString();
+  bru.setVar("studentEmail", `passport.${unique}@example.test`);
+  bru.setVar("studentIdentification", unique.slice(-9));
+}
+
+body:json {
+  {
+    "nombre": "Prueba",
+    "apellidos": "Passport PKCE",
+    "correo": "{{studentEmail}}",
+    "identificacion": "{{studentIdentification}}",
+    "fecha_nacimiento": "2002-05-15"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201) {
+    bru.setVar("createdStudentId", res.getBody().data.id);
+  }
+}
+
+tests {
+  test("registra con estudiantes:write", function () {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getBody().data.correo).to.equal(bru.getVar("studentEmail"));
+  });
+}

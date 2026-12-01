@@ -1,0 +1,22 @@
+meta {
+  name: Consultar estudiante por ID - 200
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/estudiantes/{{createdStudentId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("consulta el estudiante creado", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().data.id).to.equal(Number(bru.getVar("createdStudentId")));
+  });
+}

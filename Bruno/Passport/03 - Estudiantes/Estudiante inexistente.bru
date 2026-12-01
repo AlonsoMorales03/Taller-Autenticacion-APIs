@@ -1,0 +1,21 @@
+meta {
+  name: Estudiante inexistente - 404
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/estudiantes/999999999
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("devuelve 404 para un ID inexistente", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}
