@@ -1,0 +1,18 @@
+info:
+  name: Logout token A
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/logout"
+  auth:
+    type: bearer
+    token: "{{tokenA}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

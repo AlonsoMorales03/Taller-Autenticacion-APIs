@@ -1,0 +1,20 @@
+info:
+  name: Correo duplicado - 422
+  type: http
+  seq: 3
+http:
+  method: POST
+  url: "{{baseUrl}}/estudiantes"
+  auth:
+    type: basic
+    username: "{{email}}"
+    password: "{{password}}"
+  body:
+    type: json
+    data: |-
+      {"nombre":"Ana","apellidos":"Prueba","correo":"{{correoExistente}}","identificacion":"{{identificacionNueva}}","fecha_nacimiento":"2002-05-15"}
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Correo duplicado", function () { expect(res.status).to.equal(422); expect(res.body.errors).to.have.property("correo"); });

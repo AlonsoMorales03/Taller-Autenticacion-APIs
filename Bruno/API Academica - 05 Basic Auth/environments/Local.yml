@@ -1,0 +1,21 @@
+name: Local
+variables:
+  - name: baseUrl
+    value: https://localhost:8443/api
+  - name: email
+    value: admin@example.test
+  - name: password
+    value: ''
+    secret: true
+  - name: estudianteId
+    value: '1'
+  - name: estudianteInexistenteId
+    value: '999999999'
+  - name: correoNuevo
+    value: ''
+  - name: correoExistente
+    value: ''
+  - name: identificacionNueva
+    value: ''
+  - name: identificacionExistente
+    value: ''

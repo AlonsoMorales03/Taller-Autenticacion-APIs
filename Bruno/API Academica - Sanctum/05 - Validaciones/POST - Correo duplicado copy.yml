@@ -1,0 +1,28 @@
+info:
+  name: POST - Correo duplicado copy
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/estudiantes"
+  body:
+    type: json
+    data: |-
+      {
+          "nombre": "Pedro",
+          "apellidos": "Mora Vargas",
+          "correo": "carlos@example.test",
+          "identificacion": "TEST-002",
+          "fecha_nacimiento": "2001-08-20"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

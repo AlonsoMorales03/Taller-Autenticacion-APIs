@@ -1,0 +1,25 @@
+meta {
+  name: Campos requeridos
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/estudiantes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{apiKey}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("HTTP 422", function() {
+    expect(res.getStatus()).to.equal(422);
+  });
+}

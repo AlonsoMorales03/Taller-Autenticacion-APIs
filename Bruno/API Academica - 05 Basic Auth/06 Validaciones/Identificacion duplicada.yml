@@ -1,0 +1,20 @@
+info:
+  name: Identificacion duplicada - 422
+  type: http
+  seq: 4
+http:
+  method: POST
+  url: "{{baseUrl}}/estudiantes"
+  auth:
+    type: basic
+    username: "{{email}}"
+    password: "{{password}}"
+  body:
+    type: json
+    data: |-
+      {"nombre":"Ana","apellidos":"Prueba","correo":"{{correoNuevo}}","identificacion":"{{identificacionExistente}}","fecha_nacimiento":"2002-05-15"}
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Identificacion duplicada", function () { expect(res.status).to.equal(422); expect(res.body.errors).to.have.property("identificacion"); });

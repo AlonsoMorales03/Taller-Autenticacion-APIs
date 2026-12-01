@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Middleware\PendingAuthentication;
+use App\Http\Middleware\AuthenticateApiKey;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/status', function () {
@@ -10,7 +11,11 @@ Route::get('/status', function () {
     ]);
 });
 
-Route::middleware(PendingAuthentication::class)
-    ->group(function () {
-        require __DIR__.'/academicas.php';
+Route::middleware(AuthenticateApiKey::class)->group(function () {
+    Route::get('/me', function (Request $request) {
+        $client = $request->attributes->get('api_client');
+
+        return response()->json(['data' => ['id' => $client->id, 'name' => $client->name]]);
     });
+    require __DIR__.'/academicas.php';
+});

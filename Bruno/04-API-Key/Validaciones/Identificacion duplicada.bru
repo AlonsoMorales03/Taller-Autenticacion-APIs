@@ -1,0 +1,31 @@
+meta {
+  name: Identificacion duplicada
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/estudiantes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{apiKey}}
+}
+
+body:json {
+  {
+    "nombre": "Ana",
+    "apellidos": "Ejemplo Prueba",
+    "correo": "otra.{{testSuffix}}@example.test",
+    "identificacion": "TEST-{{testSuffix}}",
+    "fecha_nacimiento": "2000-01-01"
+  }
+}
+
+tests {
+  test("HTTP 422", function() {
+    expect(res.getStatus()).to.equal(422);
+  });
+}
