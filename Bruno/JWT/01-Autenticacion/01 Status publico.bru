@@ -6,12 +6,13 @@ meta {
 
 get {
   url: {{baseUrl}}/api/status
-  body: none
+  body: json
   auth: none
 }
 
 headers {
   Accept: application/json
+  ~Content-Type: application/json
 }
 
 assert {

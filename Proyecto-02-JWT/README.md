@@ -56,3 +56,42 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+# Proyecto 02 — API académica con JWT
+
+## Requisitos e instalación
+PHP 8.3+ compatible con las dependencias instaladas (entorno de trabajo PHP 8.4), extensiones sodium y pdo_sqlite, Composer, SQLite, Bruno y Caddy. Desde Proyecto-02-JWT, ejecutar `composer install`, copiar `.env.example` a `.env` si no existe, ejecutar `php artisan key:generate` y `php artisan jwt:secret`. Crear `database/database.sqlite` si no existe. Configurar DB_CONNECTION=sqlite, CACHE_STORE=database y DEMO_USER_PASSWORD con una contraseña ficticia local. Ejecutar `php artisan migrate --seed` y `php artisan config:clear`.
+
+Configurar JWT_TTL=60, JWT_REFRESH_TTL=20160, JWT_ALGO=HS256 y JWT_BLACKLIST_ENABLED=true. La renovación de este proyecto exige token todavía válido; después de expirar debe iniciarse sesión nuevamente. El refresh invalida el token anterior. No publicar claves ni .env.
+
+## HTTPS local
+Ejecutar `php artisan serve --host=127.0.0.1 --port=8002` y en otra terminal `caddy reverse-proxy --from https://localhost:8443 --to 127.0.0.1:8002 --internal-certs`. Instalar la CA local de Caddy como confiable con `caddy trust` si es necesario. Si Bruno no usa el almacén del sistema, importar el certificado público de la CA en su configuración de confianza. No desactivar la validación TLS. Utilizar https://localhost:8443 como baseUrl.
+
+## Endpoints
+| Método | Ruta | Acceso |
+|---|---|---|
+| GET | /api/status | Público |
+| POST | /api/login | Público, limitado a 10 solicitudes/minuto |
+| GET | /api/me | Bearer JWT |
+| POST | /api/logout | Bearer JWT |
+| POST | /api/refresh | Bearer JWT vigente |
+| GET | /api/estudiantes | Bearer JWT |
+| GET | /api/estudiantes/{id} | Bearer JWT |
+| POST | /api/estudiantes | Bearer JWT |
+| GET | /api/materias | Bearer JWT |
+| GET | /api/matriculas | Bearer JWT |
+
+Login recibe email y password; devuelve access_token, token_type y expires_in. Los claims mínimos son sub, iat y exp. El algoritmo HS256 utiliza una clave secreta simétrica; la firma no cifra el contenido. El middleware delega la validación criptográfica a JWT Auth y rechaza credenciales ausentes, inválidas, expiradas o revocadas. La contraseña del usuario se almacena con hashing de Laravel. La lista de revocación usa el almacenamiento de caché de base de datos; por tanto, esta solución no es completamente stateless. No se implementan roles diferenciados; el HTTP 403 por permisos insuficientes no aplica a este diseño.
+
+## Pruebas y evidencia
+Colección Bruno: `../Bruno/JWT`. Colección Postman: `../Postman/JWT.postman_collection.json`. Configurar variables locales y credenciales de prueba; no guardar tokens en Git. Verificar las respuestas reales con la lista de pruebas de la colección y guardar capturas redactadas en `../Comparacion/Evidencias/02-JWT/`. Ejecutar `php artisan test`, `php artisan migrate:status`, `php artisan route:list --path=api`, `vendor/bin/pint --test` (Windows: `.\vendor\bin\pint.bat --test`) y `composer audit`. Los resultados deben registrarse después de ejecutar, no se afirman aquí.
+
+## Referencias
+- https://laravel.com/docs/13.x/authentication
+- https://packagist.org/packages/php-open-source-saver/jwt-auth
+- https://github.com/PHP-Open-Source-Saver/jwt-auth/blob/main/docs/quick-start.md
+- https://github.com/PHP-Open-Source-Saver/jwt-auth/blob/main/docs/auth-guard.md
+- https://www.rfc-editor.org/rfc/rfc7519
+- https://caddyserver.com/docs/automatic-https
+
