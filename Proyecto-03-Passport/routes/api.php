@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Middleware\PendingAuthentication;
+use App\Http\Controllers\Api\AuthenticatedUserController;
+use App\Http\Controllers\Api\TokenRevocationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/status', function () {
@@ -10,7 +11,9 @@ Route::get('/status', function () {
     ]);
 });
 
-Route::middleware(PendingAuthentication::class)
-    ->group(function () {
-        require __DIR__.'/academicas.php';
-    });
+Route::middleware('auth:api')->group(function () {
+    Route::get('/me', AuthenticatedUserController::class);
+    Route::post('/logout', TokenRevocationController::class);
+
+    require __DIR__.'/academicas.php';
+});
