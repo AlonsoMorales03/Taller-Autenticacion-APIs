@@ -1,0 +1,18 @@
+info:
+  name: Token B revocado
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{baseUrl}}/estudiantes"
+  auth:
+    type: bearer
+    token: "{{tokenB}}\t"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

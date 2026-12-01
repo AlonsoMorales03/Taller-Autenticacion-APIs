@@ -1,0 +1,18 @@
+info:
+  name: Token expirado
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{baseUrl}}/estudiantes"
+  auth:
+    type: bearer
+    token: "{{tokenExpirado}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
