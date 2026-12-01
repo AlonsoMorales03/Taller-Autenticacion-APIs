@@ -1,0 +1,21 @@
+info:
+  name: Identidad autenticada - 200
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/me"
+  auth:
+    type: basic
+    username: "{{email}}"
+    password: "{{password}}"
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Identidad segura", function () {
+          expect(res.status).to.equal(200);
+          expect(res.body.data.email).to.equal(bru.getEnvVar("email"));
+          expect(res.body.data).not.to.have.property("password");
+          expect(res.body.data).not.to.have.property("remember_token");
+        });

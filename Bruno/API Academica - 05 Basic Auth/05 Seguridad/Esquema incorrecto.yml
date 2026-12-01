@@ -1,0 +1,15 @@
+info:
+  name: Esquema incorrecto - 401
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/me"
+  headers:
+    - name: Authorization
+      value: Bearer prueba
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Rechaza otro esquema", function () { expect(res.status).to.equal(401); });

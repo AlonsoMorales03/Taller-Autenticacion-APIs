@@ -1,0 +1,19 @@
+info:
+  name: Campos obligatorios - 422
+  type: http
+  seq: 2
+http:
+  method: POST
+  url: "{{baseUrl}}/estudiantes"
+  auth:
+    type: basic
+    username: "{{email}}"
+    password: "{{password}}"
+  body:
+    type: json
+    data: '{}'
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Campos obligatorios", function () { expect(res.status).to.equal(422); expect(res.body.errors).to.have.property("nombre"); });

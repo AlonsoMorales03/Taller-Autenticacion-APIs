@@ -1,0 +1,20 @@
+info:
+  name: Registrar estudiante - 201
+  type: http
+  seq: 3
+http:
+  method: POST
+  url: "{{baseUrl}}/estudiantes"
+  auth:
+    type: basic
+    username: "{{email}}"
+    password: "{{password}}"
+  body:
+    type: json
+    data: |-
+      {"nombre":"Ana","apellidos":"Prueba","correo":"{{correoNuevo}}","identificacion":"{{identificacionNueva}}","fecha_nacimiento":"2002-05-15"}
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Registro creado", function () { expect(res.status).to.equal(201); });

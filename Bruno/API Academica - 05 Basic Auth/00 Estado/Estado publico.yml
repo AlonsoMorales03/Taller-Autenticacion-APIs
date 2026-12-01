@@ -1,0 +1,12 @@
+info:
+  name: Estado publico - 200
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/status"
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Estado publico", function () { expect(res.status).to.equal(200); });
