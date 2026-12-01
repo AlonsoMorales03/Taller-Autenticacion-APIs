@@ -1,0 +1,33 @@
+meta {
+  name: 03 Registrar
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/estudiantes
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "nombre": "Estudiante",
+    "apellidos": "Prueba JWT",
+    "correo": "{{correoNuevo}}",
+    "identificacion": "{{identificacionNueva}}",
+    "fecha_nacimiento": "2002-04-15"
+  }
+}
+
+assert {
+  res.status: eq 201
+}

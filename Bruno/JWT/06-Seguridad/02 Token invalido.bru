@@ -1,0 +1,23 @@
+meta {
+  name: 02 Token invalido
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/estudiantes
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: token-invalido
+}
+
+assert {
+  res.status: eq 401
+}

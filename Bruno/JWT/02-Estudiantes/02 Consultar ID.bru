@@ -1,0 +1,23 @@
+meta {
+  name: 02 Consultar ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/estudiantes/{{idEstudiante}}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}

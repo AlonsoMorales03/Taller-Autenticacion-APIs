@@ -1,0 +1,23 @@
+meta {
+  name: 04 Token revocado
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/me
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{tokenRevocado}}
+}
+
+assert {
+  res.status: eq 401
+}
