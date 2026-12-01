@@ -1,0 +1,21 @@
+meta {
+  name: Identidad de segunda aplicacion
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/me
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{apiKeySegundo}}
+}
+
+tests {
+  test("HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Clave desactivada
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/api/me
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{apiKeyDesactivada}}
+}
+
+tests {
+  test("HTTP 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

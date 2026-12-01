@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<testsuites>
+  <testsuite name="Estado publico" file="Autenticacion/Estado publico.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.180">
+    <testcase name="HTTP 200" status="pass" classname="Autenticacion/Estado publico" time="0.180"/>
+  </testsuite>
+  <testsuite name="Identidad de aplicacion" file="Autenticacion/Identidad de aplicacion.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.432">
+    <testcase name="HTTP 200" status="pass" classname="Autenticacion/Identidad de aplicacion" time="0.432"/>
+  </testsuite>
+  <testsuite name="Identidad de segunda aplicacion" file="Autenticacion/Identidad de segunda aplicacion.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.307">
+    <testcase name="HTTP 200" status="pass" classname="Autenticacion/Identidad de segunda aplicacion" time="0.307"/>
+  </testsuite>
+  <testsuite name="Clave desactivada" file="Desactivacion/Clave desactivada.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.080">
+    <testcase name="HTTP 401" status="pass" classname="Desactivacion/Clave desactivada" time="0.080"/>
+  </testsuite>
+  <testsuite name="Clave expirada" file="Desactivacion/Clave expirada.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.077">
+    <testcase name="HTTP 401" status="pass" classname="Desactivacion/Clave expirada" time="0.077"/>
+  </testsuite>
+  <testsuite name="Listar" file="Estudiantes/Listar.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.379">
+    <testcase name="HTTP 200" status="pass" classname="Estudiantes/Listar" time="0.379"/>
+  </testsuite>
+  <testsuite name="Consultar" file="Estudiantes/Consultar.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.077">
+    <testcase name="HTTP 200" status="pass" classname="Estudiantes/Consultar" time="0.077"/>
+  </testsuite>
+  <testsuite name="Registrar" file="Estudiantes/Registrar.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.387">
+    <testcase name="HTTP 201" status="pass" classname="Estudiantes/Registrar" time="0.387"/>
+  </testsuite>
+  <testsuite name="Listar" file="Materias/Listar.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.075">
+    <testcase name="HTTP 200" status="pass" classname="Materias/Listar" time="0.075"/>
+  </testsuite>
+  <testsuite name="Listar" file="Matriculas/Listar.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.404">
+    <testcase name="HTTP 200" status="pass" classname="Matriculas/Listar" time="0.404"/>
+  </testsuite>
+  <testsuite name="Sin clave" file="Seguridad/Sin clave.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.091">
+    <testcase name="HTTP 401" status="pass" classname="Seguridad/Sin clave" time="0.091"/>
+  </testsuite>
+  <testsuite name="Clave incorrecta" file="Seguridad/Clave incorrecta.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.076">
+    <testcase name="HTTP 401" status="pass" classname="Seguridad/Clave incorrecta" time="0.076"/>
+  </testsuite>
+  <testsuite name="Estudiante inexistente" file="Validaciones/Estudiante inexistente.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.075">
+    <testcase name="HTTP 404" status="pass" classname="Validaciones/Estudiante inexistente" time="0.075"/>
+  </testsuite>
+  <testsuite name="Campos requeridos" file="Validaciones/Campos requeridos.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.079">
+    <testcase name="HTTP 422" status="pass" classname="Validaciones/Campos requeridos" time="0.079"/>
+  </testsuite>
+  <testsuite name="Correo duplicado" file="Validaciones/Correo duplicado.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.079">
+    <testcase name="HTTP 422" status="pass" classname="Validaciones/Correo duplicado" time="0.079"/>
+  </testsuite>
+  <testsuite name="Identificacion duplicada" file="Validaciones/Identificacion duplicada.bru" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-01T03:51:34.889" hostname="rafa-antonio" time="0.074">
+    <testcase name="HTTP 422" status="pass" classname="Validaciones/Identificacion duplicada" time="0.074"/>
+  </testsuite>
+</testsuites>
