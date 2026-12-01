@@ -17,7 +17,7 @@ class AuthController extends Controller
 
         $token = Auth::guard('api')->attempt($credentials);
 
-        if (!$token) {
+        if (! $token) {
             return response()->json([
                 'message' => 'Credenciales incorrectas',
             ], 401);
