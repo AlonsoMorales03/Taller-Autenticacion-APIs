@@ -1,0 +1,16 @@
+info:
+  name: Consultar estudiante - 200
+  type: http
+  seq: 2
+http:
+  method: GET
+  url: "{{baseUrl}}/estudiantes/{{estudianteId}}"
+  auth:
+    type: basic
+    username: "{{email}}"
+    password: "{{password}}"
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Consulta estudiante existente", function () { expect(res.status).to.equal(200); });

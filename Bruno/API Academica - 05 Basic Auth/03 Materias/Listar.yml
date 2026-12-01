@@ -1,0 +1,16 @@
+info:
+  name: Listar materias - 200
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/materias"
+  auth:
+    type: basic
+    username: "{{email}}"
+    password: "{{password}}"
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("Lista materias", function () { expect(res.status).to.equal(200); });
