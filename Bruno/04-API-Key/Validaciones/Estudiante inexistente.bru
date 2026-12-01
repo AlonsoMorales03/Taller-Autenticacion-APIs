@@ -1,0 +1,21 @@
+meta {
+  name: Estudiante inexistente
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/estudiantes/99999999
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{apiKey}}
+}
+
+tests {
+  test("HTTP 404", function() {
+    expect(res.getStatus()).to.equal(404);
+  });
+}

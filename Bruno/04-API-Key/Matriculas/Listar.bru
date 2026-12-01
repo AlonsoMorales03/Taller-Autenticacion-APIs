@@ -1,0 +1,21 @@
+meta {
+  name: Listar
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/matriculas
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{apiKey}}
+}
+
+tests {
+  test("HTTP 200", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+}

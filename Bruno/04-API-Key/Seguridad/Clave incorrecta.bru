@@ -1,0 +1,21 @@
+meta {
+  name: Clave incorrecta
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/estudiantes
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: incorrecta
+}
+
+tests {
+  test("HTTP 401", function() {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
