@@ -1,0 +1,19 @@
+info:
+  name: POST - Campos obligatorios
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/estudiantes"
+  body:
+    type: json
+    data: "{}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

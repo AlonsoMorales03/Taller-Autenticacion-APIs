@@ -1,0 +1,26 @@
+info:
+  name: POST - Identificacion duplicada
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/estudiantes"
+  body:
+    type: json
+    data: |-
+      {
+          "nombre": "Luis",
+          "apellidos": "Ramirez Solis",
+          "correo": "luis@example.test",
+          "identificacion": "999999999",
+          "fecha_nacimiento": "2003-04-12"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

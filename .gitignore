@@ -1,0 +1,45 @@
+# Dependencias
+**/vendor/
+**/node_modules/
+
+# Variables de entorno
+**/.env
+**/.env.*
+!**/.env.example
+
+# Bases de datos SQLite
+**/*.sqlite
+**/*.sqlite-*
+
+# Claves privadas y certificados
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+
+# Archivos generados por Laravel
+**/storage/logs/*.log
+**/public/build/
+**/public/hot
+**/public/storage
+**/bootstrap/cache/*.php
+
+# Archivos de pruebas
+**/.phpunit.result.cache
+**/.phpunit.cache/
+**/coverage/
+
+# Bruno - Archivos locales sensibles
+**/.env.local
+**/environments/Local.bru
+
+# Postman - Entornos locales
+**/*.local.postman_environment.json
+
+# Editores de código
+**/.idea/
+**/.vscode/
+
+# Sistema operativo
+**/.DS_Store
+**/Thumbs.db
