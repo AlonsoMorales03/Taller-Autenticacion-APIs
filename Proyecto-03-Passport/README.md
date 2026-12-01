@@ -11,6 +11,8 @@ La extensión `sodium` es requerida por las dependencias criptográficas actuale
 
 ## Instalación local
 
+Desde una clonación nueva, entre en `Proyecto-03-Passport` y ejecute:
+
 ```powershell
 composer install
 Copy-Item .env.example .env
@@ -22,6 +24,11 @@ php artisan oauth:setup-library-client
 ```
 
 Configure `DEMO_USER_PASSWORD` en `.env` con una contraseña ficticia. No use una contraseña real ni confirme `.env`, SQLite o `storage/oauth-*.key` en Git.
+
+La siembra crea `admin@example.test` y `biblioteca@example.test` usando esa
+contraseña ficticia. Antes de instalar dependencias, confirme que PHP dispone de
+`sodium` con `php -m | Select-String sodium`. En Windows puede habilitarse
+`extension=php_sodium.dll` en el `php.ini` activo.
 
 El comando `oauth:setup-library-client` es idempotente: crea o actualiza un cliente público sin secreto, con los grants `authorization_code` y `refresh_token`, y registra exactamente `https://passport.localhost/oauth/callback`.
 
@@ -40,7 +47,22 @@ php artisan serve --host=127.0.0.1 --port=8001 --no-reload
 caddy run --config Caddyfile
 ```
 
-Para que el navegador confíe en `https://passport.localhost`, un administrador debe instalar la CA local de esa instancia con `caddy trust`. No se debe ignorar el error TLS ni usar opciones equivalentes a `-k`.
+El Caddyfile publica tanto `https://passport.localhost` como
+`https://localhost`; ambos nombres terminan en los dos procesos Laravel. Para
+que el navegador confíe en la CA local, debe instalarse explícitamente la raíz
+generada por Caddy en el almacén de confianza del usuario o ejecutarse
+`caddy trust` con los permisos correspondientes. Revise la huella antes de
+aceptarla. No se debe ignorar el error TLS ni usar opciones equivalentes a `-k`.
+
+Si se instaló la CA únicamente para esta actividad, puede retirarse después
+desde PowerShell con el mismo usuario mediante:
+
+```powershell
+certutil -user -delstore Root "EF17320B60AAFA58ED6B4F2C22A8218E72FE1301"
+```
+
+Esta orden elimina solo la huella indicada de `CurrentUser\Root`; no debe
+ejecutarse contra el almacén global ni contra otra huella.
 
 El cliente HTTP de la demostración también valida TLS. Configure en el `.env` local la ruta absoluta al `root.crt` generado por Caddy:
 
@@ -110,19 +132,63 @@ php artisan test
 .\vendor\bin\pint.bat
 .\vendor\bin\pint.bat --test
 composer audit
+composer validate
+git diff --check
 ```
 
 La suite incluye emisión real mediante Authorization Code + PKCE, comprobación de S256 y `state`, uso de `/api/me`, refresh, revocación, autenticación web, respuestas 401/403, scopes y validaciones académicas.
 
+## Colecciones Bruno y Postman
+
+La colección principal está en `../Bruno/Passport`. Después de clonar:
+
+```powershell
+Copy-Item ..\Bruno\Passport\environments\Local.example.bru `
+  ..\Bruno\Passport\environments\Local.bru
+```
+
+Complete los valores únicamente en `Local.bru`, que está ignorado por Git. La
+colección incluye Authorization Code con PKCE, pruebas académicas, respuestas
+200/201/401/403/404/422, scopes, refresh, expiración y revocación. Para ejecutar
+por CLI sin desactivar TLS use la CA explícita:
+
+```powershell
+npx.cmd --yes @usebruno/cli@latest run . -r --env Local `
+  --cacert C:\ruta\a\root.crt --ignore-truststore
+```
+
+La exportación compatible con Postman 2.1 está en
+`../Postman/Passport.postman_collection.json`. Sus variables sensibles están
+vacías; asígnelas en un ambiente local y no exporte sus valores actuales.
+
+## Actores del flujo
+
+- **Propietario del recurso:** la persona usuaria que inicia sesión y autoriza.
+- **Cliente OAuth:** Sistema de Biblioteca, cliente público sin secreto.
+- **Servidor de autorización:** Laravel Passport, que autentica, obtiene el
+  consentimiento y emite los tokens.
+- **Servidor de recursos:** las rutas `/api/*` protegidas por `auth:api` y
+  scopes.
+- **Access token:** autorización limitada, temporal y revocable para actuar en
+  nombre de la persona usuaria.
+
+Los diez criterios comparativos y las respuestas a las preguntas 5 y 6 están
+en `APORTES.md`.
+
+## Evidencias
+
+Los reportes reales y sanitizados se guardan en
+`../Comparacion/Evidencias/03-Passport`. Las trece capturas automáticas y las
+comprobaciones opcionales de Bruno Desktop se enumeran allí; ningún reporte
+contiene encabezados Authorization, tokens, contraseñas ni claves privadas.
+
 ## Laravel Boost
 
-Boost no participa en autenticación, emisión de tokens ni ejecución productiva. Los siguientes elementos son exclusivamente herramientas de desarrollo y no son necesarios para la entrega funcional:
-
-- Dependencia `laravel/boost` en `require-dev`.
-- `.agents/`, `.claude/`, `.mcp.json` y `boost.json`.
-- Reglas generadas en `AGENTS.md` y `CLAUDE.md`.
-
-Se conservan provisionalmente porque las instrucciones locales solicitaron instalar Boost. Passport, sus migraciones, controladores, configuración, vistas, rutas, pruebas y `Caddyfile` sí forman parte de la implementación funcional.
+Boost se utilizó durante el desarrollo, pero no participa en autenticación,
+emisión de tokens ni ejecución de la entrega. Para evitar publicar herramientas
+de asistentes se retiraron su dependencia `require-dev`, `.agents/`, `.claude/`,
+`.mcp.json`, `boost.json` y las reglas generadas. Se conservaron literalmente
+las instrucciones originales de `AGENTS.md` y `CLAUDE.md`.
 
 ## Referencias
 

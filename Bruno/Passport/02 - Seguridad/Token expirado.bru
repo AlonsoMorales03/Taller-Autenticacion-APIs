@@ -1,0 +1,27 @@
+meta {
+  name: Token expirado - 401
+  type: http
+  seq: 3
+  tags: [ interactive ]
+}
+
+get {
+  url: {{baseUrl}}/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{expiredToken}}
+}
+
+tests {
+  test("rechaza un access token expirado", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  Esta solicitud reutiliza el token OAuth de todos los scopes. Debe ejecutarse
+  cuando haya superado sus 15 minutos de vigencia. Ningún token se guarda en Git.
+}

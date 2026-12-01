@@ -1,0 +1,37 @@
+meta {
+  name: Correo duplicado - 422
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/estudiantes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "nombre": "Duplicado",
+    "apellidos": "Correo",
+    "correo": "{{studentEmail}}",
+    "identificacion": "correo-{{studentIdentification}}",
+    "fecha_nacimiento": "2002-05-15"
+  }
+}
+
+tests {
+  test("rechaza correo repetido", function () {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getBody().errors).to.have.property("correo");
+  });
+}

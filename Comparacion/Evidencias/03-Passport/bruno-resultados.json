@@ -1,0 +1,656 @@
+[
+  {
+    "iterationIndex": 0,
+    "results": [
+      {
+        "test": {
+          "filename": "00 - Estado\\Estado API.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/status",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/status",
+          "responseTime": 261,
+          "duration": 261,
+          "size": 67
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "responde 200 sin credenciales",
+            "status": "pass",
+            "uid": "EY8as4pobb83EnoM_BMiq"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.4854272,
+        "name": "Estado API - 200",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\00 - Estado\\Estado API",
+        "path": "00 - Estado\\Estado API",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "01 - OAuth\\Identidad con token vigente.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 277,
+          "duration": 277,
+          "size": 117
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "un access token vigente autentica al usuario",
+            "status": "pass",
+            "uid": "YEMmwIUYoIZVNIVgGclKE"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3708867,
+        "name": "Identidad con token vigente - 200",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\01 - OAuth\\Identidad con token vigente",
+        "path": "01 - OAuth\\Identidad con token vigente",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "01 - OAuth\\Renovar token.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost/oauth/token",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/oauth/token",
+          "responseTime": 504,
+          "duration": 504,
+          "size": 2122
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "renueva el access token sin client secret",
+            "status": "pass",
+            "uid": "wjNkjB8sZwVC9srGppO1p"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.8282384,
+        "name": "Renovar token con refresh token - 200",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\01 - OAuth\\Renovar token",
+        "path": "01 - OAuth\\Renovar token",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 - Seguridad\\Sin credenciales.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 369,
+          "duration": 369,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "una ruta protegida exige credenciales",
+            "status": "pass",
+            "uid": "OA6kNUWay2U3AwKnyPeYL"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.553363,
+        "name": "Sin credenciales - 401",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\02 - Seguridad\\Sin credenciales",
+        "path": "02 - Seguridad\\Sin credenciales",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 - Seguridad\\Token invalido.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 312,
+          "duration": 312,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "rechaza una credencial inválida",
+            "status": "pass",
+            "uid": "5P-pwJ_hLMEbeLJXTMn-r"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.4390838,
+        "name": "Token inválido - 401",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\02 - Seguridad\\Token invalido",
+        "path": "02 - Seguridad\\Token invalido",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "02 - Seguridad\\Scope insuficiente.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/materias",
+          "headers": {}
+        },
+        "response": {
+          "status": 403,
+          "statusText": "Forbidden",
+          "headers": {},
+          "url": "https://localhost/api/materias",
+          "responseTime": 285,
+          "duration": 285,
+          "size": 17115
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "un token solo con estudiantes:read no puede leer materias",
+            "status": "pass",
+            "uid": "7vvYK8v2TVm0ZfU1jgwdf"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.4280961,
+        "name": "Scope insuficiente para materias - 403",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\02 - Seguridad\\Scope insuficiente",
+        "path": "02 - Seguridad\\Scope insuficiente",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 - Estudiantes\\Listar estudiantes.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 223,
+          "duration": 223,
+          "size": 2687
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "lista estudiantes con estudiantes:read",
+            "status": "pass",
+            "uid": "k0MhyswTZwlBVaHtShFJS"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3723871,
+        "name": "Listar estudiantes - 200",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\03 - Estudiantes\\Listar estudiantes",
+        "path": "03 - Estudiantes\\Listar estudiantes",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 - Estudiantes\\Registrar estudiante.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 401,
+          "duration": 401,
+          "size": 307
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "registra con estudiantes:write",
+            "status": "pass",
+            "uid": "tofw58V2RY8SxnRsIEV8V"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.7635889,
+        "name": "Registrar estudiante - 201",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\03 - Estudiantes\\Registrar estudiante",
+        "path": "03 - Estudiantes\\Registrar estudiante",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 - Estudiantes\\Consultar estudiante.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/estudiantes/12",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/12",
+          "responseTime": 282,
+          "duration": 282,
+          "size": 307
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "consulta el estudiante creado",
+            "status": "pass",
+            "uid": "LYLK9RLPaeCmE8p8XrVF9"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.4058719,
+        "name": "Consultar estudiante por ID - 200",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\03 - Estudiantes\\Consultar estudiante",
+        "path": "03 - Estudiantes\\Consultar estudiante",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "03 - Estudiantes\\Estudiante inexistente.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/estudiantes/999999999",
+          "headers": {}
+        },
+        "response": {
+          "status": 404,
+          "statusText": "Not Found",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes/999999999",
+          "responseTime": 289,
+          "duration": 289,
+          "size": 39
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "devuelve 404 para un ID inexistente",
+            "status": "pass",
+            "uid": "z7ukN4tIo8QbHxARBVt8p"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3896426,
+        "name": "Estudiante inexistente - 404",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\03 - Estudiantes\\Estudiante inexistente",
+        "path": "03 - Estudiantes\\Estudiante inexistente",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04 - Recursos\\Listar materias.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/materias",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/materias",
+          "responseTime": 355,
+          "duration": 355,
+          "size": 861
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "lista materias con materias:read",
+            "status": "pass",
+            "uid": "sbXSxjWtEzAC3WUWkK-Ri"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.4685161,
+        "name": "Listar materias - 200",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\04 - Recursos\\Listar materias",
+        "path": "04 - Recursos\\Listar materias",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "04 - Recursos\\Listar matriculas.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/matriculas",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/matriculas",
+          "responseTime": 266,
+          "duration": 266,
+          "size": 9072
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "lista matrículas con matriculas:read",
+            "status": "pass",
+            "uid": "28pNwB8icK6X0bY56tZPl"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.4125672,
+        "name": "Listar matrículas - 200",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\04 - Recursos\\Listar matriculas",
+        "path": "04 - Recursos\\Listar matriculas",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05 - Validaciones\\Campos obligatorios.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 276,
+          "duration": 276,
+          "size": 313
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "valida los campos requeridos",
+            "status": "pass",
+            "uid": "PxBJn4KVz5cTVYPagJVHo"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3969964,
+        "name": "Campos obligatorios - 422",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\05 - Validaciones\\Campos obligatorios",
+        "path": "05 - Validaciones\\Campos obligatorios",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05 - Validaciones\\Correo duplicado.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 395,
+          "duration": 395,
+          "size": 97
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "rechaza correo repetido",
+            "status": "pass",
+            "uid": "sbIslu0FBsNTjBJmFheUl"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.5166286,
+        "name": "Correo duplicado - 422",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\05 - Validaciones\\Correo duplicado",
+        "path": "05 - Validaciones\\Correo duplicado",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "05 - Validaciones\\Identificacion duplicada.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost/api/estudiantes",
+          "headers": {}
+        },
+        "response": {
+          "status": 422,
+          "statusText": "Unprocessable Entity",
+          "headers": {},
+          "url": "https://localhost/api/estudiantes",
+          "responseTime": 297,
+          "duration": 297,
+          "size": 121
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "rechaza identificación repetida",
+            "status": "pass",
+            "uid": "xwDrs-u22UIWSRdiGkXFO"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.4220181,
+        "name": "Identificación duplicada - 422",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\05 - Validaciones\\Identificacion duplicada",
+        "path": "05 - Validaciones\\Identificacion duplicada",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 - Renovacion y revocacion\\Revocar token actual.bru"
+        },
+        "request": {
+          "method": "POST",
+          "url": "https://localhost/api/logout",
+          "headers": {}
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {},
+          "url": "https://localhost/api/logout",
+          "responseTime": 359,
+          "duration": 359,
+          "size": 70
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "revoca la credencial actual",
+            "status": "pass",
+            "uid": "SHHYXAZnxZnjvZn-7pjeZ"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.6596108,
+        "name": "Revocar access token y refresh asociado - 200",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\06 - Renovacion y revocacion\\Revocar token actual",
+        "path": "06 - Renovacion y revocacion\\Revocar token actual",
+        "iterationIndex": 0
+      },
+      {
+        "test": {
+          "filename": "06 - Renovacion y revocacion\\Usar token revocado.bru"
+        },
+        "request": {
+          "method": "GET",
+          "url": "https://localhost/api/me",
+          "headers": {}
+        },
+        "response": {
+          "status": 401,
+          "statusText": "Unauthorized",
+          "headers": {},
+          "url": "https://localhost/api/me",
+          "responseTime": 253,
+          "duration": 253,
+          "size": 30
+        },
+        "error": null,
+        "status": "pass",
+        "assertionResults": [],
+        "testResults": [
+          {
+            "description": "rechaza el token después de logout",
+            "status": "pass",
+            "uid": "vG20CyhVVnMSKeoUfp9tS"
+          }
+        ],
+        "preRequestTestResults": [],
+        "postResponseTestResults": [],
+        "shouldStopRunnerExecution": false,
+        "runDuration": 0.3614879,
+        "name": "Usar token revocado - 401",
+        "suitename": "C:\\Users\\Andrew Mena\\Documents\\III Cuatri 2026\\WEB III\\Taller-Autenticacion-APIs\\Bruno\\Passport\\06 - Renovacion y revocacion\\Usar token revocado",
+        "path": "06 - Renovacion y revocacion\\Usar token revocado",
+        "iterationIndex": 0
+      }
+    ],
+    "summary": {
+      "totalRequests": 17,
+      "passedRequests": 17,
+      "failedRequests": 0,
+      "errorRequests": 0,
+      "skippedRequests": 0,
+      "skippedByBail": 0,
+      "totalAssertions": 0,
+      "passedAssertions": 0,
+      "failedAssertions": 0,
+      "totalTests": 17,
+      "passedTests": 17,
+      "failedTests": 0,
+      "totalPreRequestTests": 0,
+      "passedPreRequestTests": 0,
+      "failedPreRequestTests": 0,
+      "totalPostResponseTests": 0,
+      "passedPostResponseTests": 0,
+      "failedPostResponseTests": 0
+    }
+  }
+]

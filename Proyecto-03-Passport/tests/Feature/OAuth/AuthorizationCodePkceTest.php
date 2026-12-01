@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Laravel\Passport\Client;
 use Laravel\Passport\ClientRepository;
+use Laravel\Passport\Passport;
 use Laravel\Passport\Token;
 use Tests\TestCase;
 
@@ -182,6 +183,57 @@ class AuthorizationCodePkceTest extends TestCase
         $this->assertTrue($activeRefreshToken->fresh()->revoked);
         Auth::forgetGuards();
         $this->withToken($renewedAccessToken)->getJson('/api/me')->assertUnauthorized();
+    }
+
+    public function test_expired_access_token_is_rejected(): void
+    {
+        $client = $this->createPublicClient();
+        $user = User::factory()->create();
+        $state = Str::random(40);
+        $codeVerifier = Str::random(128);
+        $codeChallenge = strtr(
+            rtrim(base64_encode(hash('sha256', $codeVerifier, true)), '='),
+            '+/',
+            '-_'
+        );
+
+        Passport::tokensExpireIn(now()->subMinute());
+
+        $authorization = $this->actingAs($user, 'web')->get('/oauth/authorize?'.http_build_query([
+            'client_id' => $client->getKey(),
+            'redirect_uri' => config('oauth.library.redirect_uri'),
+            'response_type' => 'code',
+            'scope' => 'estudiantes:read',
+            'state' => $state,
+            'code_challenge' => $codeChallenge,
+            'code_challenge_method' => 'S256',
+            'prompt' => 'consent',
+        ]));
+
+        $authorization->assertOk();
+        $approval = $this->post('/oauth/authorize', [
+            'state' => $state,
+            'client_id' => $client->getKey(),
+            'auth_token' => session('authToken'),
+        ]);
+        parse_str(
+            (string) parse_url((string) $approval->headers->get('Location'), PHP_URL_QUERY),
+            $callbackQuery
+        );
+
+        $tokenResponse = $this->post('/oauth/token', [
+            'grant_type' => 'authorization_code',
+            'client_id' => $client->getKey(),
+            'redirect_uri' => config('oauth.library.redirect_uri'),
+            'code_verifier' => $codeVerifier,
+            'code' => $callbackQuery['code'],
+        ], ['Accept' => 'application/json']);
+
+        $tokenResponse->assertOk();
+        Auth::forgetGuards();
+        $this->withToken($tokenResponse->json('access_token'))
+            ->getJson('/api/me')
+            ->assertUnauthorized();
     }
 
     private function createPublicClient(): Client

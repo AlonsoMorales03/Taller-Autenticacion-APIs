@@ -1,0 +1,22 @@
+meta {
+  name: Listar matrículas - 200
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/matriculas
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("lista matrículas con matriculas:read", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().data).to.be.an("array");
+  });
+}

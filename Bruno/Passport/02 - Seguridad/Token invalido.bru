@@ -1,0 +1,25 @@
+meta {
+  name: Token inválido - 401
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/estudiantes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: token-invalido-de-prueba
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("rechaza una credencial inválida", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}

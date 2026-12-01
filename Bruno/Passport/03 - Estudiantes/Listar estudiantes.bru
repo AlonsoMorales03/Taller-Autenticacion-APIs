@@ -1,0 +1,22 @@
+meta {
+  name: Listar estudiantes - 200
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/estudiantes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+tests {
+  test("lista estudiantes con estudiantes:read", function () {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().data).to.be.an("array");
+  });
+}

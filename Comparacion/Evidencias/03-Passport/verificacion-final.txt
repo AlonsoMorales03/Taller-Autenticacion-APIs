@@ -1,0 +1,72 @@
+VERIFICACION DEFINITIVA — PROYECTO 03 PASSPORT
+Fecha local: 2026-11-30
+
+php artisan migrate:status
+- 11 migraciones en estado Ran.
+- Migraciones base: batch 1.
+- Migraciones OAuth de Passport: batch 2.
+
+php artisan route:list --path=api
+- 8 rutas API encontradas:
+  GET api/status
+  GET api/me
+  POST api/logout
+  GET api/estudiantes
+  GET api/estudiantes/{id}
+  POST api/estudiantes
+  GET api/materias
+  GET api/matriculas
+
+php artisan test
+- 21 pruebas aprobadas.
+- 88 assertions.
+- Duración final observada después de la limpieza: 3770 ms.
+- Incluye emisión real de un access token ya expirado y rechazo 401.
+
+Bruno CLI 4.4.0
+- 17 solicitudes automatizables ejecutadas sobre HTTPS.
+- 17/17 solicitudes y 17/17 pruebas aprobadas.
+- Códigos comprobados: 200, 201, 401, 403, 404 y 422.
+- Reporte sanitizado: bruno-resultados.json.
+
+Postman/Newman
+- Colección Postman 2.1 válida: 7 carpetas y 20 solicitudes.
+- Importación y carpeta pública verificadas con Newman.
+- 1 solicitud y 2 assertions aprobadas sobre HTTPS.
+
+HTTPS y CA local
+- Microsoft Edge/Playwright obtuvo HTTP 200 en https://localhost/api/status.
+- Validación TLS estricta: ignoreHTTPSErrors=false; no se usaron excepciones.
+- Huella EF17320B60AAFA58ED6B4F2C22A8218E72FE1301 presente una vez en
+  CurrentUser\\Root y cero veces en LocalMachine\\Root.
+- El certificado instalado no contiene clave privada.
+
+Evidencias gráficas
+- 13 capturas reales y sanitizadas generadas.
+- Cubren HTTPS 200, consentimiento y cuatro scopes, emisión PKCE, /api/me,
+  refresh, revocación, 201, 404, 422, 403 y rechazo 401 tras revocar.
+- Las tres solicitudes interactivas de Bruno Desktop tienen instrucciones
+  opcionales exactas en CAPTURAS-PENDIENTES.md.
+
+.\vendor\bin\pint.bat
+- Aprobado.
+
+.\vendor\bin\pint.bat --test
+- Aprobado.
+
+composer audit
+- No security vulnerability advisories found.
+
+composer validate
+- composer.json is valid.
+
+Limpieza de herramientas de desarrollo
+- Laravel Boost y sus dependencias transitivas se retiraron de Composer.
+- Se eliminaron .agents, .claude, .mcp.json y boost.json.
+- AGENTS.md y CLAUDE.md se restauraron a su contenido original.
+
+git diff --check
+- Aprobado, sin errores de whitespace.
+
+La primera ejecución de composer audit dentro del sandbox no tuvo acceso a
+Packagist. Se repitió con acceso de red y el resultado definitivo fue exitoso.
